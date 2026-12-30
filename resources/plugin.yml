@@ -1,0 +1,14 @@
+name: ExcaliburFenix
+version: 1.0.0
+main: fenix.excalibur.ExcaliburPlugin
+api-version: "1.21.4"
+softdepend: [vane-regions]
+description: One shrine in the world, and one Excalibur for each player who fought the dragon.
+commands:
+  excalibur:
+    description: Mostra se você já pode tirar a Excalibur da pedra.
+    usage: "/excalibur"
+permissions:
+  excaliburfenix.admin:
+    description: Build and undo the shrine, and decide who may pull the sword.
+    default: op

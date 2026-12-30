@@ -1,0 +1,47 @@
+# Mudanças neste arquivo valem depois de reiniciar o servidor.
+
+espada:
+  # Dano de um golpe carregado, sem encantamentos. A Espada de Enderite tem 9.
+  # O dano e a durabilidade ficam gravados na espada: quem já tirou a sua continua com os valores antigos.
+  dano: 9
+  # 2600 é a durabilidade da Espada de Enderite. 0 faz a espada nunca gastar.
+  # Ela não quebra: no último ponto fica gasta e fraca até ser consertada (barra de netherite na bigorna, ou Remendo).
+  durabilidade: 2600
+  # Dano a mais, por golpe carregado, contra zumbis, esqueletos, phantoms, Wither e outros mortos-vivos.
+  bonus-contra-mortos-vivos: 4
+  # Só quem tirou a espada consegue usá-la. Na mão de outro jogador ela causa 1 de dano e não gira.
+  so-o-dono-usa: true
+  # Encantamentos que ela não aceita. Todos os outros de espada são permitidos.
+  encantamentos-proibidos:
+    - minecraft:vanishing_curse
+
+golpe-giratorio:
+  # Acerta só monstros. Endermen, piglins e piglins zumbis só são atingidos se já estiverem atacando alguém.
+  dano: 6
+  # Distância, em blocos.
+  alcance: 3.5
+  # Espera, em segundos.
+  espera: 8
+
+# A Excalibur depois de despertar no santuário. Durabilidade, dono e encantamentos seguem as regras acima.
+espada-desperta:
+  # true: antes de despertar, o dono precisa acertar com ela um Wither que acabe morto.
+  # false: basta levar a espada e uma estrela do Nether ao santuário.
+  exige-derrotar-wither: true
+  # O dano fica gravado na espada, como acima.
+  dano: 10
+  bonus-contra-mortos-vivos: 5
+  golpe-giratorio:
+    dano: 8
+    alcance: 4.5
+    espera: 7
+
+# Conta no chat, para todos, quando alguém tira ou desperta a espada.
+avisar-todos: true
+
+texturas:
+  enabled: true
+  url: "https://raw.githubusercontent.com/VictorBSerafim/excalibur-fenix/main/dist/excalibur-fenix-textures-1.0.0.zip"
+  sha1: "a7162d7fbd8c5a50651d73a2a8aea507a966e039"
+  prompt: "Aparência das espadas Excalibur deste servidor."
+  required: false
