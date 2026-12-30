@@ -28,13 +28,18 @@ final class Wielding {
         if (reason == null) {
             return true;
         }
+        tell(player, reason);
+        return false;
+    }
+
+    /** At most one notice in a while. */
+    void tell(Player player, String reason) {
         long now = System.currentTimeMillis();
         Long last = lastNotice.get(player.getUniqueId());
         if (last == null || now - last >= MILLIS_BETWEEN_NOTICES) {
             lastNotice.put(player.getUniqueId(), now);
             player.sendMessage(Text.red(reason));
         }
-        return false;
     }
 
     /** Null when it answers. */

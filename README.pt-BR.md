@@ -40,7 +40,8 @@ As duas têm a espera normal de uma espada entre golpes (1,6 por segundo) e 2600
 
 - **O giro só machuca monstros.** Jogadores, aldeões, animais, bichos domados, golens, molduras e suportes de armadura ficam a salvo. Também ficam monstros na corda, em barco ou em carrinho, e aldeões zumbis sendo curados. Endermen, piglins e piglins zumbis só são atingidos se já estiverem atrás de alguém. O giro não atravessa paredes e não afeta o dragão.
 - Com algo que não seja um totem na outra mão, agache para girar. Assim escudo, comida e tochas continuam funcionando.
-- Só quem tirou a espada consegue usá-la. Em outras mãos ela causa 1 de dano.
+- Só quem tirou a espada consegue pegá-la e usá-la. Outro jogador não a pega do chão nem a tira de um baú, mesmo do baú com os itens de quem morreu, como o do [Death Chest Fenix](https://github.com/VictorBSerafim/death-chest-fenix). Se ainda assim chegar a outras mãos, ela causa 1 de dano.
+- Ela fica com o dono ou no baú do fim dele. Não entra em outros baús, funis, caixas de shulker, trouxas nem vasos, para que ninguém a leve embora dentro deles.
 - O rebolo tira os encantamentos dela, para você encantar de novo. O resto da espada continua igual, e ela não pode ser juntada com outra.
 - Ela não pode ser fundida, melhorada na mesa de ferraria, usada em receitas nem gasta para consertar outra espada.
 - Largada no chão, ela não some, não queima e não explode, e monstros não a pegam. Se cair no vazio, volta para a pedra, e o dono pode tirá-la de novo. Quem já a despertou recebe outra desperta, mas sem os encantamentos.
@@ -73,7 +74,7 @@ Administradores precisam da permissão `excaliburfenix.admin`, que os operadores
 ## Instalação
 
 1. Faça um backup do mundo.
-2. Coloque o [`excalibur-fenix-1.1.0.jar`](dist/excalibur-fenix-1.1.0.jar) na pasta `plugins` do servidor.
+2. Coloque o [`excalibur-fenix-1.2.0.jar`](dist/excalibur-fenix-1.2.0.jar) na pasta `plugins` do servidor.
 3. Reinicie o servidor.
 
 Os jogadores recebem a oferta de um pequeno pacote de texturas. Sem ele, as duas espadas parecem uma espada de ferro. Dano, bônus, alcance, esperas, durabilidade, encantamentos e a exigência do Wither podem ser mudados em `plugins/ExcaliburFenix/config.yml`.
@@ -90,8 +91,9 @@ Você precisa do JDK 21, da pasta `libraries` que o Paper 1.21.4 (build 232) cri
 
 ## Situação dos testes
 
-Testado em um servidor Paper 1.21.4 separado, com jogadores simulados, junto com vane 1.17.3, Enderite Fenix 1.0.4, Survival Fenix 1.0.0 e outros plugins:
+Testado em um servidor Paper 1.21.4 separado, com jogadores simulados, junto com vane 1.17.3, Enderite Fenix 1.2.0, Death Chest Fenix 1.0.0, Survival Fenix 1.0.0 e outros plugins:
 
+- outro jogador tentando pegar a espada do chão, de um baú de todas as formas de clique e de um baú de morte, e o dono tentando guardá-la em cada tipo de recipiente;
 - a busca em mundos com seeds diferentes: começando fora e dentro de uma floresta de cerejeiras, com o servidor derrubado no meio, em um mundo plano, e desligada;
 - construir com e sem confirmação, no lugar do jogador e por coordenadas pelo console, todas as recusas, regiões do vane, e desfazer com o terreno comparado bloco a bloco, incluindo uma placa e uma colmeia com a abelha;
 - um dragão de verdade ferido por dois jogadores: os dois puderam tirar a espada, embora o jogo só tenha dado o avanço a quem deu o último golpe;

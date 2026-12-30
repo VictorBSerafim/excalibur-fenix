@@ -40,7 +40,8 @@ Both have the normal wait of a sword between blows (1.6 per second) and 2600 dur
 
 - **The spin hurts only monsters.** Players, villagers, animals, pets, golems, item frames and armor stands are safe. So are monsters on a lead, in a boat or in a minecart, and zombie villagers being cured. Endermen, piglins and zombified piglins are only hit when they are already after someone. It does not go through walls and does not affect the dragon.
 - With something other than a totem in the other hand, sneak to spin. This keeps shields, food and torches working.
-- Only the player who pulled it can use it. In other hands it deals 1 damage.
+- Only the player who pulled it can pick it up and use it. Nobody else can take it from the ground or from a chest, including one with the items of a dead player, such as those of [Death Chest Fenix](https://github.com/VictorBSerafim/death-chest-fenix). If it still reaches other hands, it deals 1 damage.
+- It stays with its owner or in their ender chest. It doesn't go into other chests, hoppers, shulker boxes, bundles or pots, so nobody can carry it away inside them.
 - A grindstone removes its enchantments, so it can be enchanted again. The rest of the sword stays the same, and it can't be joined with another one.
 - It can't be smelted, upgraded at a smithing table, used in recipes or spent to repair another sword.
 - Dropped on the ground it doesn't despawn, burn or explode, and monsters don't pick it up. If it falls into the void, it returns to the stone and its owner can pull it again. Who has already awakened it gets another awakened one, but without the enchantments.
@@ -73,7 +74,7 @@ Administrators need the `excaliburfenix.admin` permission, which operators have.
 ## Installation
 
 1. Back up your world.
-2. Put [`excalibur-fenix-1.1.0.jar`](dist/excalibur-fenix-1.1.0.jar) in the server's `plugins` folder.
+2. Put [`excalibur-fenix-1.2.0.jar`](dist/excalibur-fenix-1.2.0.jar) in the server's `plugins` folder.
 3. Restart the server.
 
 Players are offered a small texture pack. Without it, both swords look like an iron sword. Damage, bonus, range, waits, durability, enchantments and the need to defeat the Wither can be changed in `plugins/ExcaliburFenix/config.yml`.
@@ -90,8 +91,9 @@ You need JDK 21, the `libraries` folder that Paper 1.21.4 (build 232) creates on
 
 ## Test status
 
-Tested on a separate Paper 1.21.4 server with simulated players, together with vane 1.17.3, Enderite Fenix 1.0.4, Survival Fenix 1.0.0 and other plugins:
+Tested on a separate Paper 1.21.4 server with simulated players, together with vane 1.17.3, Enderite Fenix 1.2.0, Death Chest Fenix 1.0.0, Survival Fenix 1.0.0 and other plugins:
 
+- another player trying to take the sword from the ground, from a chest with every kind of click and from a death chest, and its owner trying to store it in each kind of container;
 - the search in worlds with different seeds: starting outside and inside a cherry grove, with the server killed halfway, in a flat world, and turned off;
 - building with and without confirmation, where the player stands and by coordinates from the console, every refusal, vane regions, and undoing with the ground compared block by block, including a sign and a bee nest with its bee;
 - a real dragon hurt by two players: both could pull the sword, although the game gave its advancement only to the one with the last blow;

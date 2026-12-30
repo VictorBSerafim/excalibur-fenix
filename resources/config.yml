@@ -9,7 +9,7 @@ espada:
   durabilidade: 2600
   # Dano a mais, por golpe carregado, contra zumbis, esqueletos, phantoms, Wither e outros mortos-vivos.
   bonus-contra-mortos-vivos: 4
-  # Só quem tirou a espada consegue usá-la. Na mão de outro jogador ela causa 1 de dano e não gira.
+  # Só quem tirou a espada consegue pegá-la e usá-la. Ela não entra em baús, funis, caixas de shulker nem trouxas, só no baú do fim.
   so-o-dono-usa: true
   # Encantamentos que ela não aceita. Todos os outros de espada são permitidos.
   encantamentos-proibidos:

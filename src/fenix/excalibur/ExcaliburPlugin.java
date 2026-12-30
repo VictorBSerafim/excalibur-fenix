@@ -44,6 +44,9 @@ public final class ExcaliburPlugin extends JavaPlugin implements Listener {
                 new WitherTrial(this, store, excalibur, wielding), shrineSword, scene, new ShrineProtection(store))) {
             Bukkit.getPluginManager().registerEvents(listener, this);
         }
+        if (settings.ownerOnly()) {
+            Bukkit.getPluginManager().registerEvents(new SwordLock(excalibur, wielding, store), this);
+        }
         PluginCommand command = Objects.requireNonNull(getCommand("excalibur"));
         ShrineBuilder builder = new ShrineBuilder(getDataFolder(), regions);
         ExcaliburCommand executor = new ExcaliburCommand(this, store, fighters, builder, shrineSword, scene);
