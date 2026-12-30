@@ -1,6 +1,7 @@
 package fenix.excalibur;
 
 import java.util.UUID;
+import java.util.function.BiPredicate;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -35,12 +36,19 @@ record ShrinePlace(UUID world, String worldName, int x, int y, int z) {
 
     boolean isLoaded() {
         World loaded = loadedWorld();
-        if (loaded == null) {
-            return false;
-        }
+        return loaded != null && allChunks((chunkX, chunkZ) -> loaded.isChunkLoaded(chunkX, chunkZ));
+    }
+
+    /** No player has ever been near. The chunks must be loaded. */
+    boolean isUnvisited() {
+        World loaded = loadedWorld();
+        return allChunks((chunkX, chunkZ) -> loaded.getChunkAt(chunkX, chunkZ).getInhabitedTime() == 0);
+    }
+
+    private boolean allChunks(BiPredicate<Integer, Integer> test) {
         for (int chunkX = x - Blueprint.RADIUS >> 4; chunkX <= x + Blueprint.RADIUS >> 4; chunkX++) {
             for (int chunkZ = z - Blueprint.RADIUS >> 4; chunkZ <= z + Blueprint.RADIUS >> 4; chunkZ++) {
-                if (!loaded.isChunkLoaded(chunkX, chunkZ)) {
+                if (!test.test(chunkX, chunkZ)) {
                     return false;
                 }
             }

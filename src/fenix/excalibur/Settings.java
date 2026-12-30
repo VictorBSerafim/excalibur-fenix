@@ -8,7 +8,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
 
 record Settings(Form plain, Form awakened, int durability, boolean ownerOnly, Set<NamespacedKey> forbiddenEnchantments,
-                boolean needsWither, boolean announce) {
+                boolean needsWither, boolean announce, boolean findsGrove, int groveDistance) {
     private static final int TICKS_PER_SECOND = 20;
 
     static Settings from(ConfigurationSection config, Logger logger) {
@@ -29,7 +29,9 @@ record Settings(Form plain, Form awakened, int durability, boolean ownerOnly, Se
             config.getBoolean("espada.so-o-dono-usa"),
             Set.copyOf(forbidden),
             config.getBoolean("espada-desperta.exige-derrotar-wither"),
-            config.getBoolean("avisar-todos"));
+            config.getBoolean("avisar-todos"),
+            config.getBoolean("santuario.criar-sozinho"),
+            (int) number(config, "santuario.distancia-maxima", 100, 50_000, logger));
     }
 
     private static Form form(ConfigurationSection config, String sword, String spin, Logger logger) {

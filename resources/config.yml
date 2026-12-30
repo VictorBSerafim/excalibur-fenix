@@ -36,6 +36,14 @@ espada-desperta:
     alcance: 4.5
     espera: 7
 
+santuario:
+  # Na primeira vez que o servidor liga, procura a floresta de cerejeiras mais próxima do ponto de nascimento do mundo e
+  # constrói o santuário perto do meio dela. Se o mundo já começa em uma floresta de cerejeiras, usa a próxima.
+  # Isso acontece uma vez só. Não muda um santuário que já existe, nem cria outro depois de /excalibur desfazer.
+  criar-sozinho: true
+  # Até onde procurar, em blocos.
+  distancia-maxima: 10000
+
 # Conta no chat, para todos, quando alguém tira ou desperta a espada.
 avisar-todos: true
 

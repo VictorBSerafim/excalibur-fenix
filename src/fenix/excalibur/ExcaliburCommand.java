@@ -247,6 +247,11 @@ final class ExcaliburCommand implements TabExecutor {
             return;
         }
         request = null;
+        raise(sender, place);
+    }
+
+    /** Keeps the ground, then builds. */
+    void raise(CommandSender sender, ShrinePlace place) {
         try {
             builder.saveGround(place);
         } catch (IOException e) {

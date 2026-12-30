@@ -47,6 +47,12 @@ As duas têm a espera normal de uma espada entre golpes (1,6 por segundo) e 2600
 
 ## Construir o santuário
 
+Na primeira vez que o servidor liga, o plugin procura a floresta de cerejeiras mais próxima do ponto de nascimento do mundo e constrói o santuário perto do meio dela. Se o mundo já começa em uma floresta de cerejeiras, ele usa a próxima. Florestas íngremes, pequenas demais ou com construções no caminho são puladas. O console mostra onde ficou, e `/excalibur info` também.
+
+A busca calcula os biomas pela seed, fora da linha principal do servidor, e acontece uma vez só. Ela não muda um santuário que já existe, nem cria outro depois de `/excalibur desfazer`. Para escolher o lugar você mesmo, use `criar-sozinho: false` em `config.yml` antes da primeira vez, ou desfaça o santuário e construa outro.
+
+### Escolher o lugar
+
 Fique onde a espada deve aparecer, em um lugar razoavelmente plano, e use `/excalibur criar`. De longe ou pelo console, informe as coordenadas: `/excalibur criar <x> <z>`. Nada muda até você confirmar. O plugin mostra o contorno e avisa sobre blocos que a natureza não cria e sobre regiões do [vane](https://github.com/oddlama/vane); esses casos pedem uma confirmação separada. Ele se recusa a construir sobre baús, molduras e suportes de armadura, em terreno inclinado ou embaixo de uma árvore mais alta que o santuário.
 
 O terreno é guardado antes, e `/excalibur desfazer` o devolve exatamente como era. Ninguém altera o santuário, nem administradores.
@@ -67,7 +73,7 @@ Administradores precisam da permissão `excaliburfenix.admin`, que os operadores
 ## Instalação
 
 1. Faça um backup do mundo.
-2. Coloque o [`excalibur-fenix-1.0.0.jar`](dist/excalibur-fenix-1.0.0.jar) na pasta `plugins` do servidor.
+2. Coloque o [`excalibur-fenix-1.1.0.jar`](dist/excalibur-fenix-1.1.0.jar) na pasta `plugins` do servidor.
 3. Reinicie o servidor.
 
 Os jogadores recebem a oferta de um pequeno pacote de texturas. Sem ele, as duas espadas parecem uma espada de ferro. Dano, bônus, alcance, esperas, durabilidade, encantamentos e a exigência do Wither podem ser mudados em `plugins/ExcaliburFenix/config.yml`.
@@ -86,6 +92,7 @@ Você precisa do JDK 21, da pasta `libraries` que o Paper 1.21.4 (build 232) cri
 
 Testado em um servidor Paper 1.21.4 separado, com jogadores simulados, junto com vane 1.17.3, Enderite Fenix 1.0.4, Survival Fenix 1.0.0 e outros plugins:
 
+- a busca em mundos com seeds diferentes: começando fora e dentro de uma floresta de cerejeiras, com o servidor derrubado no meio, em um mundo plano, e desligada;
 - construir com e sem confirmação, no lugar do jogador e por coordenadas pelo console, todas as recusas, regiões do vane, e desfazer com o terreno comparado bloco a bloco, incluindo uma placa e uma colmeia com a abelha;
 - um dragão de verdade ferido por dois jogadores: os dois puderam tirar a espada, embora o jogo só tenha dado o avanço a quem deu o último golpe;
 - tirar a espada com cliques reais: duas vezes, com inventário cheio, se afastando, dois jogadores ao mesmo tempo, com reinício no meio, e com o servidor derrubado logo após a entrega;

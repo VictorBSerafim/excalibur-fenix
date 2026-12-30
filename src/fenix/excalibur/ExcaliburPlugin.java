@@ -45,8 +45,14 @@ public final class ExcaliburPlugin extends JavaPlugin implements Listener {
             Bukkit.getPluginManager().registerEvents(listener, this);
         }
         PluginCommand command = Objects.requireNonNull(getCommand("excalibur"));
-        command.setExecutor(new ExcaliburCommand(this, store, fighters, new ShrineBuilder(getDataFolder(), regions), shrineSword, scene));
+        ShrineBuilder builder = new ShrineBuilder(getDataFolder(), regions);
+        ExcaliburCommand executor = new ExcaliburCommand(this, store, fighters, builder, shrineSword, scene);
+        command.setExecutor(executor);
         shrineSword.show();
+        if (settings.findsGrove() && !store.searchEnded()) {
+            new GroveSearch(this, store, builder, place -> executor.raise(Bukkit.getConsoleSender(), place),
+                Bukkit.getWorlds().getFirst(), settings.groveDistance()).start();
+        }
     }
 
     @Override

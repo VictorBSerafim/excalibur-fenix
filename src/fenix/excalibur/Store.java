@@ -48,6 +48,7 @@ final class Store {
     private final Set<UUID> fighters = new HashSet<>();
     private final Map<UUID, Owner> owners = new HashMap<>();
     private ShrinePlace shrine;
+    private boolean searchEnded;
 
     Store(Plugin plugin) throws IOException, InvalidConfigurationException {
         Files.createDirectories(plugin.getDataPath());
@@ -69,6 +70,7 @@ final class Store {
             shrine = new ShrinePlace(UUID.fromString(place.getString("world", "")), place.getString("world-name", ""),
                 place.getInt("x"), place.getInt("y"), place.getInt("z"));
         }
+        searchEnded = shrine != null || data.getBoolean("search-ended");
         data.getStringList("fighters").forEach(id -> fighters.add(UUID.fromString(id)));
         ConfigurationSection list = data.getConfigurationSection("owners");
         for (String id : list == null ? List.<String>of() : list.getKeys(false)) {
@@ -88,6 +90,7 @@ final class Store {
             data.set("shrine.y", shrine.y());
             data.set("shrine.z", shrine.z());
         }
+        data.set("search-ended", searchEnded);
         data.set("fighters", fighters.stream().map(UUID::toString).sorted().toList());
         owners.forEach((id, owner) -> {
             data.set("owners." + id + ".name", owner.name());
@@ -122,11 +125,22 @@ final class Store {
     boolean setShrine(ShrinePlace place) {
         ShrinePlace before = shrine;
         shrine = place;
+        searchEnded = true;
         if (save()) {
             return true;
         }
         shrine = before;
         return false;
+    }
+
+    /** The plugin looks for a place by itself only once: not after a shrine was built, even if it was undone. */
+    boolean searchEnded() {
+        return searchEnded;
+    }
+
+    void endSearch() {
+        searchEnded = true;
+        save();
     }
 
     boolean isFighter(UUID player) {

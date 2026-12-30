@@ -47,6 +47,12 @@ Both have the normal wait of a sword between blows (1.6 per second) and 2600 dur
 
 ## Building the shrine
 
+The first time the server starts, the plugin looks for the cherry grove nearest to the world spawn and builds the shrine near its middle. If the world itself starts in a cherry grove, it uses the next one. Groves that are too steep, too small or built up are skipped. The console shows where it went, and so does `/excalibur info`.
+
+The search computes biomes from the seed, away from the main thread of the server, and happens only once. It doesn't change a shrine that already exists, or make another after `/excalibur desfazer`. To choose the place yourself, set `criar-sozinho: false` in `config.yml` before the first start, or undo the shrine and build another.
+
+### Choosing the place
+
 Stand where the sword should be, in a fairly flat spot, and use `/excalibur criar`. From afar or from the console, give the coordinates: `/excalibur criar <x> <z>`. Nothing changes until you confirm. The plugin shows the outline and warns about blocks that nature doesn't make and about [vane](https://github.com/oddlama/vane) regions; those need a separate confirmation. It refuses to build over chests, item frames and armor stands, on steep ground, or under a tree taller than the shrine.
 
 The ground is saved first, and `/excalibur desfazer` puts it back exactly as it was. Nobody can change the shrine, administrators included.
@@ -67,7 +73,7 @@ Administrators need the `excaliburfenix.admin` permission, which operators have.
 ## Installation
 
 1. Back up your world.
-2. Put [`excalibur-fenix-1.0.0.jar`](dist/excalibur-fenix-1.0.0.jar) in the server's `plugins` folder.
+2. Put [`excalibur-fenix-1.1.0.jar`](dist/excalibur-fenix-1.1.0.jar) in the server's `plugins` folder.
 3. Restart the server.
 
 Players are offered a small texture pack. Without it, both swords look like an iron sword. Damage, bonus, range, waits, durability, enchantments and the need to defeat the Wither can be changed in `plugins/ExcaliburFenix/config.yml`.
@@ -86,6 +92,7 @@ You need JDK 21, the `libraries` folder that Paper 1.21.4 (build 232) creates on
 
 Tested on a separate Paper 1.21.4 server with simulated players, together with vane 1.17.3, Enderite Fenix 1.0.4, Survival Fenix 1.0.0 and other plugins:
 
+- the search in worlds with different seeds: starting outside and inside a cherry grove, with the server killed halfway, in a flat world, and turned off;
 - building with and without confirmation, where the player stands and by coordinates from the console, every refusal, vane regions, and undoing with the ground compared block by block, including a sign and a bee nest with its bee;
 - a real dragon hurt by two players: both could pull the sword, although the game gave its advancement only to the one with the last blow;
 - pulling with real clicks: twice, with a full inventory, walking away, two players at once, a restart halfway through, and a server killed right after the sword was handed over;
